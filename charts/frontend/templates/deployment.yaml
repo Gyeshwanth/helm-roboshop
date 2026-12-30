@@ -22,7 +22,7 @@ spec:
         - name: {{ .Values.appName }}
           image: "{{.Values.image.repository}}:{{.Values.image.tag}}"
           resources:
-            {{-toYaml .Values.resources | nindent 12 }}
+            {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
             - name: nginx-conf
               mountPath: /etc/nginx/nginx.conf
