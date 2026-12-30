@@ -2,16 +2,22 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: app1
+  labels:
+    app: app1
 spec:
   containers:
-    - name:  nginx1
+    - name: nginx1
       image: yeshwanthgosi/nginx:v1
+      ports:
+        - containerPort: 80
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: app1
 spec:
+  selector:
+    app: app1
   ports:
     - protocol: TCP
       port: 80
@@ -22,7 +28,7 @@ kind: Ingress
 metadata:
   name: app1
   annotations:
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:203248996083:certificate/57fd367f-e51e-445d-9865-7bb153f0d065
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
@@ -30,19 +36,13 @@ metadata:
 spec:
   ingressClassName: alb
   rules:
-    - host: "app1.yefy.shop"
+    - host: app1.yefy.shop
       http:
         paths:
-          - pathType: Prefix
-            path: "/"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: app1
                 port:
-                  number: 80 # app1 service port
-
-
-
-
-
-
+                  number: 80
