@@ -5,7 +5,7 @@ metadata:
 spec:
   containers:
     - name:  nginx2
-      image: yeshwanthgosi/nginx:app2
+      image: yeshwanthgosi/nginx:v2
 ---
 apiVersion: v1
 kind: Service
