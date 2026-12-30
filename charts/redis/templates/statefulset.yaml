@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: redis:7.0
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           volumeMounts:
             - name: redis-data
