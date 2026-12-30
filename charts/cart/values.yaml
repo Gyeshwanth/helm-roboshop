@@ -12,6 +12,7 @@ config:
   CATALOGUE_PORT: "8080"
 
 
+
 replicas: 2
 
 image:
@@ -31,6 +32,7 @@ service:
   targetPort: 8080
 
 autoscaling:
+  enabled: true
   minReplicas: 2
   maxReplicas: 10
   cpuUtilization: 10

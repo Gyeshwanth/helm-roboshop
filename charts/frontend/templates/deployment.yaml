@@ -3,16 +3,15 @@ kind: Deployment
 metadata:
   name: {{ .Values.appName }}
   namespace: {{ .Values.namespace }}
-  # deployment labels
   labels:
     {{- toYaml .Values.labels | nindent 4 }}
 spec:
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicas }}
-  # These are the labels replica set use to create pod replicas, this should match pod labels
+  {{- end }}
   selector:
     matchLabels:
       {{- toYaml .Values.labels | nindent 6 }}
-  # This is pod definition
   template:
     metadata:
       labels:
@@ -20,7 +19,7 @@ spec:
     spec:
       containers:
         - name: {{ .Values.appName }}
-          image: "{{.Values.image.repository}}:{{.Values.image.tag}}"
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
