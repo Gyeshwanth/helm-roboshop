@@ -1,0 +1,36 @@
+appName: cart
+namespace: roboshop
+
+labels:
+  project: roboshop
+  component: cart
+  tier: backend
+
+config:
+  REDIS_HOST: "redis"
+  CATALOGUE_HOST: "catalogue"
+  CATALOGUE_PORT: "8080"
+
+
+replicas: 2
+
+image:
+  repository: yeshwanthgosi/cart
+  tag: v1
+
+resources:
+  requests:
+    cpu: "50m"
+    memory: "128Mi"
+  limits:
+    cpu: "100m"
+    memory: "256Mi"
+
+service:
+  port: 8080
+  targetPort: 8080
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 10
+  cpuUtilization: 10

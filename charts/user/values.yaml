@@ -1,0 +1,35 @@
+appName: user
+namespace: roboshop
+
+labels:
+  project: roboshop
+  component: user
+  tier: backend
+
+config:
+  MONGO_URL: "mongodb://mongodb:27017/users"
+  REDIS_URL: "redis://redis:6379"
+  MONGO: "true"
+
+replicas: 2
+
+image:
+  repository: yeshwanthgosi/user
+  tag: v1
+
+resources:
+  requests:
+    cpu: "50m"
+    memory: "128Mi"
+  limits:
+    cpu: "100m"
+    memory: "256Mi"
+
+service:
+  port: 8080
+  targetPort: 8080
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 10
+  cpuUtilization: 10

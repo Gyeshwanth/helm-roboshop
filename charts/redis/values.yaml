@@ -1,0 +1,9 @@
+replicasCount: 2
+image:
+  repository: redis:7.0
+  tag: v1
+  pullPolicy: Always
+
+service:
+  targetPort: 6379
+  port: 6379

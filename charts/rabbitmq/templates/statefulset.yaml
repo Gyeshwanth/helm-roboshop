@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: rabbitmq
+    tier: database
+spec:
+  replicas: {{ .Values.replicasCount }}
+  selector:
+    matchLabels:
+      project: roboshop
+      component: rabbitmq
+      tier: database
+  serviceName: "rabbitmq-headless"
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: rabbitmq
+        tier: database
+    spec:
+      containers:
+        - name: rabbitmq
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          volumeMounts:
+            - name: rabbitmq-data
+              mountPath: /var/lib/rabbitmq
+
+  volumeClaimTemplates:
+    - metadata:
+        name: rabbitmq-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: roboshop-ebs
+        resources:
+          requests:
+            storage: 2Gi

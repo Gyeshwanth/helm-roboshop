@@ -1,0 +1,9 @@
+replicasCount: 2
+image:
+  repository: yeshwanthgosi/mysql
+  tag: v1
+  pullPolicy: Always
+
+service:
+  targetPort: 3306
+  port: 3306

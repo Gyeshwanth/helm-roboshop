@@ -1,0 +1,37 @@
+appName: payment
+namespace: roboshop
+
+labels:
+  project: roboshop
+  component: payment
+  tier: backend
+
+config:
+  CART_HOST: "cart"
+  CART_PORT: "8080"
+  USER_HOST: "user"
+  USER_PORT: "8080"
+  AMQP_HOST: "rabbitmq"
+
+replicas: 2
+
+image:
+  repository: yeshwanthgosi/payment
+  tag: v1
+
+resources:
+  requests:
+    cpu: "50m"
+    memory: "128Mi"
+  limits:
+    cpu: "100m"
+    memory: "256Mi"
+
+service:
+  port: 8080
+  targetPort: 8080
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 10
+  cpuUtilization: 10

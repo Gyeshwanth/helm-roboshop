@@ -1,0 +1,9 @@
+replicasCount: 2
+image:
+  repository: yeshwanthgosi/rabbitmq
+  tag: v1
+  pullPolicy: Always
+
+service:
+  targetPort: 5672
+  port: 5672
