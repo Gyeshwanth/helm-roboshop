@@ -1,0 +1,9 @@
+replicasCount: 2
+image:
+  repository: yeshwanthgosi/mongodb
+  tag: v1
+  pullPolicy: Always
+
+service:
+  targetPort: 27017
+  port: 27017
